@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chayanika 💛 Deluxe Anniversary</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+color:white;
+overflow-x:hidden;
+text-align:center;
+}
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+.card{
+max-width:900px;
+margin:25px auto;
+padding:25px;
+border-radius:25px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(10px);
+}
+h1{font-size:3rem;margin-top:30px}
+button{
+padding:12px 24px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+font-size:18px;
+}
+.photo{
+height:220px;
+border:2px dashed white;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:10px;
+border-radius:20px;
+}
+.reason{
+padding:10px;
+margin:8px;
+background:rgba(255,255,255,.1);
+border-radius:15px;
+}
+.heart,.flower{
+position:fixed;
+top:-20px;
+animation:fall linear forwards;
+pointer-events:none;
+}
+@keyframes fall{
+to{transform:translateY(110vh);opacity:0}
+}
+#type{font-size:1.3rem;padding:15px}
+</style>
+</head>
+<body>
+
+<h1>💛 Happy 1 Month Chayanika 💛</h1>
+
+<div class="card">
+<h2>Will You Open This Surprise? 🎁</h2><br>
+<button onclick="alert('Welcome My Favorite Person 💛')">Open</button>
+</div>
+
+<div class="card">
+<h2>😌 Important Question</h2><br>
+<p>Do you know how much I love you?</p><br>
+<button onclick="alert('Infinity ♾️💛')">Yes</button>
+<button id="no">No</button>
+</div>
+
+<div class="card">
+<h2>⌨️ A Message For You</h2>
+<p id="type"></p>
+</div>
+
+<div class="card">
+<h2>💛 21 Reasons Why I Love You</h2>
+<div id="reasons"></div>
+</div>
+
+<div class="card">
+<h2>🎵 21 Songs That Remind Me Of You</h2>
+<p>Add your favourite songs here:</p>
+<p>Perfect • Until I Found You • Yellow • Night Changes • Photograph • and more...</p>
+</div>
+
+<div class="card">
+<h2>📸 Our Memories</h2>
+<div class="photo">Add Photo 1</div>
+<div class="photo">Add Photo 2</div>
+<div class="photo">Add Photo 3</div>
+</div>
+
+<div class="card">
+<h2>⏳ Countdown</h2>
+<p>Many more months, memories and smiles ahead 💛</p>
+</div>
+
+<div class="card">
+<h2>💌 Final Letter</h2>
+<p>
+Thank you for every smile, every conversation and every memory.
+This first month has been beautiful and I hope the coming months are even better.
+No matter where life takes us, you'll always hold a special place in my heart.
+💛
+</p>
+</div>
+
+<div class="card">
+<h2>🌸 Final Question</h2>
+<p>Will you stay with me for many more memories?</p><br>
+<button onclick="alert('YAYYYY 💛🌸')">YES</button>
+</div>
+
+<script>
+const reasons=[
+"Your smile","Your voice","Your kindness","Your care","Your support",
+"Your honesty","Your laugh","Your effort","Your personality","Your patience",
+"Your trust","Your warmth","Your understanding","Your cute habits","Your loyalty",
+"Your affection","Your comfort","Your sweetness","Our memories","Your presence","Simply You"
+];
+let r="";
+reasons.forEach(x=>r+=`<div class="reason">${x}</div>`);
+document.getElementById("reasons").innerHTML=r;
+
+const txt="Dear Chayanika, thank you for making my days brighter. Every conversation with you becomes a memory worth keeping. 💛";
+let i=0;
+function type(){
+if(i<txt.length){
+document.getElementById("type").innerHTML+=txt.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+type();
+
+const no=document.getElementById("no");
+no.addEventListener("mouseover",()=>{
+no.style.position="relative";
+no.style.left=(Math.random()*250-125)+"px";
+no.style.top=(Math.random()*100-50)+"px";
+});
+
+function create(symbol,cls){
+const e=document.createElement("div");
+e.className=cls;
+e.innerHTML=symbol;
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(5+Math.random()*6)+"s";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),10000);
+}
+setInterval(()=>create("💛","heart"),500);
+setInterval(()=>create("🌸","flower"),800);
+</script>
+
+</body>
+</html>
